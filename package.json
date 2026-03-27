@@ -1,0 +1,55 @@
+{
+  "name": "@zakkster/lite-argv",
+  "author": "Zahary Shinikchiev <shinikchiev@yahoo.com>",
+  "version": "1.0.0",
+  "description": "Secure, zero-dependency minimist replacement with prototype pollution protection, Unicode smuggling defense, NFKC normalization, deterministic alias groups, and a sandboxed unknown hook. Drop-in compatible.",
+  "type": "module",
+  "main": "ParseArgv.js",
+  "types": "ParseArgv.d.ts",
+  "exports": {
+    ".": {
+      "types": "./ParseArgv.d.ts",
+      "import": "./ParseArgv.js",
+      "default": "./ParseArgv.js"
+    }
+  },
+  "files": [
+    "ParseArgv.js",
+    "ParseArgv.d.ts",
+    "llms.txt",
+    "README.md"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/PeshoVurtoleta/lite-argv#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PeshoVurtoleta/lite-argv.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PeshoVurtoleta/lite-argv/issues",
+    "email": "shinikchiev@yahoo.com"
+  },
+  "keywords": [
+    "argv",
+    "args",
+    "argument-parser",
+    "cli",
+    "minimist",
+    "parse-args",
+    "command-line",
+    "options",
+    "flags",
+    "secure",
+    "prototype-pollution",
+    "unicode",
+    "zero-dependency",
+    "drop-in",
+    "zakkster"
+  ],
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

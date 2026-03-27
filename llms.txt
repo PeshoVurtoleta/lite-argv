@@ -1,0 +1,40 @@
+# @zakkster/lite-argv
+
+> Secure, zero-dependency minimist replacement. Drop-in compatible with prototype pollution defense.
+
+## Install
+npm i @zakkster/lite-argv
+
+## Dependencies
+None.
+
+## Import
+import parseArgs from '@zakkster/lite-argv';
+
+## Key Facts
+- Drop-in minimist replacement: same API (string, boolean, alias, default, stopEarly, unknown, --)
+- Prototype pollution blocked: __proto__, constructor, prototype rejected via Set check
+- Unicode smuggling blocked: NFKC normalization, invisible char strip, control char strip
+- null-prototype argv: Object.create(null) prevents inherited property leaks
+- Unknown hook sandboxed: try/catch prevents user callback from crashing parser
+- UnknownContext: { reason: 'unknown'|'prototype-or-control'|'positional', key?, keyPath? }
+- Deterministic alias groups: sorted, frozen arrays
+- Dotted paths: --a.b val → { a: { b: val } }
+- Flat dotted defaults propagate to aliases
+- --no- propagation to aliases
+- Negative numbers: -n -1 correctly consumed as value
+- Numeric coercion: '42' → 42, '0xFF' → 255
+- String input: parseArgs('a b c') convenience
+
+## API
+parseArgs(args, opts?) → { _: [], '--'?: [], [key]: any }
+
+opts: { string, boolean, alias, default, stopEarly, unknown, '--' }
+
+## Usage
+const argv = parseArgs(process.argv.slice(2), {
+    string: ['name'],
+    boolean: ['verbose'],
+    alias: { v: 'verbose', n: 'name' },
+    default: { verbose: false },
+});
